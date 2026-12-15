@@ -1,0 +1,21 @@
+{
+  "_lisezmoi": "Valeurs à confirmer par le client. Passez \"confirme\" à true une fois validé : le marqueur rouge disparaît. Mettez \"maquette\" à false pour masquer tous les marqueurs.",
+  "maquette": true,
+  "tarif": {
+    "inscription": { "valeur": "5 000 FCFA", "confirme": true },
+    "mensualite": { "valeur": "25 000 FCFA", "confirme": true },
+    "total": { "valeur": "70 000 ou 80 000 FCFA", "confirme": false, "note": "5 000 + 3 × 25 000 = 80 000 FCFA. Le client a aussi mentionné 70 000 FCFA : à trancher." }
+  },
+  "contact": {
+    "telephone": { "valeur": "[Numéro de téléphone]", "confirme": false, "note": "Format international attendu, ex. +235 XX XX XX XX" },
+    "whatsapp": { "valeur": "", "confirme": false, "note": "Chiffres uniquement, avec indicatif, ex. 235XXXXXXXX" },
+    "email": { "valeur": "[Adresse e-mail]", "confirme": false, "note": "L'adresse fournie contient « gnail » : ne la corriger en « gmail » qu'après confirmation du client." },
+    "adresse": { "valeur": "Pala, Tchad", "confirme": true },
+    "adresse_precise": { "valeur": "[Quartier et point de repère]", "confirme": false },
+    "horaires": { "valeur": "[Horaires d'ouverture]", "confirme": false }
+  },
+  "contenu": {
+    "domaines": { "confirme": false, "note": "La liste des 8 domaines est une proposition à valider." },
+    "prix_produits": { "confirme": false, "note": "Titres et prix des produits numériques à fournir." }
+  }
+}
