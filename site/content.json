@@ -1,21 +1,26 @@
 {
-  "_lisezmoi": "Valeurs à confirmer par le client. Passez \"confirme\" à true une fois validé : le marqueur rouge disparaît. Mettez \"maquette\" à false pour masquer tous les marqueurs.",
+  "_lisezmoi": "Valeurs du site à garder à jour. Passez \"confirme\" à true une fois validé : le marqueur rouge disparaît. Mettez \"maquette\" à false pour masquer tous les marqueurs.",
   "maquette": true,
   "tarif": {
     "inscription": { "valeur": "5 000 FCFA", "confirme": true },
     "mensualite": { "valeur": "25 000 FCFA", "confirme": true },
-    "total": { "valeur": "70 000 ou 80 000 FCFA", "confirme": false, "note": "5 000 + 3 × 25 000 = 80 000 FCFA. Le client a aussi mentionné 70 000 FCFA : à trancher." }
+    "total": { "valeur": "80 000 FCFA", "confirme": true, "note": "Validé par le client. Le flyer « 90 jours » indique encore 70 000 FCFA : à mettre à jour." }
   },
   "contact": {
-    "telephone": { "valeur": "[Numéro de téléphone]", "confirme": false, "note": "Format international attendu, ex. +235 XX XX XX XX" },
-    "whatsapp": { "valeur": "", "confirme": false, "note": "Chiffres uniquement, avec indicatif, ex. 235XXXXXXXX" },
-    "email": { "valeur": "[Adresse e-mail]", "confirme": false, "note": "L'adresse fournie contient « gnail » : ne la corriger en « gmail » qu'après confirmation du client." },
-    "adresse": { "valeur": "Pala, Tchad", "confirme": true },
-    "adresse_precise": { "valeur": "[Quartier et point de repère]", "confirme": false },
-    "horaires": { "valeur": "[Horaires d'ouverture]", "confirme": false }
+    "telephone": { "valeur": "+235 61 81 71 97", "confirme": true },
+    "telephone2": { "valeur": "+235 62 60 77 00", "confirme": true },
+    "whatsapp": { "valeur": "+235 93 65 49 02", "confirme": true },
+    "whatsapp2": { "valeur": "+235 60 12 85 88", "confirme": true },
+    "email": { "valeur": "alphastartupacademy235@gmail.com", "confirme": true },
+    "adresse": { "valeur": "Pala, République du Tchad", "confirme": true },
+    "adresse_precise": { "valeur": "Mairie de Pala", "confirme": false, "note": "Repère indiqué sur le flyer « 90 jours » : confirmer l'adresse exacte du centre." },
+    "horaires": { "valeur": "Du lundi au samedi, de 8 h à 16 h", "confirme": true }
   },
   "contenu": {
-    "domaines": { "confirme": false, "note": "La liste des 8 domaines est une proposition à valider." },
-    "prix_produits": { "confirme": false, "note": "Titres et prix des produits numériques à fournir." }
+    "prix_produits": { "confirme": false, "note": "Prix des livres et produits numériques à fournir." },
+    "titre_auto_education": { "confirme": false, "note": "Titre exact du livre tenu sur la photo (lu : « La puissance de l'auto-éducation »)." },
+    "attestation": { "confirme": false, "note": "Une attestation est-elle remise à la fin du programme de 90 jours ?" },
+    "realisations": { "confirme": false, "note": "Confirmer que ces supports ont été réalisés par l'équipe." },
+    "reseaux": { "confirme": false, "note": "Liens Facebook, Instagram, YouTube, LinkedIn et TikTok à fournir." }
   }
 }

@@ -50,6 +50,11 @@
         }
       });
 
+      document.querySelectorAll("[data-flag-text]").forEach(function (el) {
+        var item = get(data, el.getAttribute("data-flag-text"));
+        if (item) el.classList.toggle("tbc", !item.confirme);
+      });
+
       var c = data.contact || {};
       var digits = function (s) { return String(s || "").replace(/\D/g, ""); };
       document.querySelectorAll("[data-link]").forEach(function (a) {
