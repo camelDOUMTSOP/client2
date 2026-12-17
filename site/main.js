@@ -78,3 +78,81 @@
     })
     .catch(function () { /* hors ligne ou ouverture en file:// : les valeurs par défaut du HTML restent affichées */ });
 })();
+
+/* ALPHA STARTUP ACADEMY — effets au défilement */
+(function () {
+  var root = document.documentElement;
+  var header = document.querySelector(".site-header");
+  var bar = document.querySelector(".ribbon .progress");
+
+  /* En-tête et barre de progression */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (header) header.classList.toggle("is-scrolled", y > 8);
+      if (bar) {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+      }
+      ticking = false;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (!root.classList.contains("anim") || !("IntersectionObserver" in window)) return;
+
+  /* Apparition progressive des blocs */
+  var groups = [
+    ".section-head", ".intro > *", ".paths > *", ".feature-card", ".timeline > *", ".bonus",
+    ".domains > li", ".coaching", ".warning", ".reasons > li", ".pillars > li", ".products > li",
+    ".cats", ".gallery > figure", ".service > *", ".founder > *", ".cta-band", ".pricing > *",
+    ".two-col > *", ".facts > li", ".portfolio > figure"
+  ];
+  var imgs = [".feature-media", ".service-media", ".founder-photo"];
+  var targets = [];
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest(".hero-content")) return;
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty("--i", Math.min(i, 6));
+      el.classList.add("reveal");
+      targets.push(el);
+    });
+  });
+  imgs.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) { el.classList.add("reveal-img"); });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  targets.forEach(function (el) { io.observe(el); });
+  document.querySelectorAll(".reveal-img").forEach(function (el) { if (!el.classList.contains("reveal")) io.observe(el); });
+
+  /* Compteurs (90 jours, 8 domaines, 5 000 FCFA) */
+  var fmt = function (n) { return n.toLocaleString("fr-FR"); };
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, end = +el.getAttribute("data-count"), t0 = null, dur = 1200;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(end * eased));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(function (el) { cio.observe(el); });
+})();

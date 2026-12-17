@@ -31,6 +31,24 @@ https://alpha-startup-academy.pages.dev
 
 Le projet Cloudflare Pages « alpha-startup-academy » est relié à ce dépôt GitHub (branche `claude/busy-cannon-8i5sby`, dossier publié `site`) : chaque `git push` sur cette branche redéploie le site automatiquement.
 
+## Statut « démonstration »
+
+Le site en ligne est une maquette de présentation, pas un site livré :
+
+- un badge « Version de démonstration » reste affiché en bas à gauche de chaque page ;
+- le pied de page indique « Maquette de démonstration : site non finalisé, reproduction interdite » ;
+- les pages portent `noindex, nofollow` et `robots.txt` bloque tous les robots : le site n'apparaît pas sur Google.
+
+À la livraison, retirer ces trois éléments dans `tools/build_pages.py` (badge, mention du pied de page, balise robots) et vider `site/robots.txt`.
+
+## Animations
+
+- Entrée du bandeau d'accueil et des titres de page.
+- Apparition progressive des sections au défilement, en cascade (IntersectionObserver, `site/main.js`).
+- Dévoilement des photos, compteurs animés (90 jours, 8 domaines, 5 000 FCFA).
+- Barre de progression de lecture en haut, ombre de l'en-tête au défilement, léger soulèvement des cartes au survol.
+- Tout est désactivé si le visiteur a demandé « réduire les animations » ; sans JavaScript, le contenu reste visible.
+
 ## Voir le site en local
 
 ```bash
@@ -87,4 +105,4 @@ Les couleurs sont relevées sur le logo et les flyers, et déclarées en haut de
 - Rendu vérifié à 375, 768 et 1280 px, sans défilement horizontal.
 - Menu mobile testé sur les 6 pages.
 - Aucun lien interne cassé, aucune image manquante, aucune erreur dans la console.
-- Lighthouse : accessibilité, bonnes pratiques et SEO à 100 sur les 6 pages (mobile et bureau), performance entre 96 et 100.
+- Lighthouse (avec les animations) : performance 98 à 100, accessibilité et bonnes pratiques à 100, CLS 0. Le SEO est à 66 uniquement à cause du blocage volontaire des moteurs de recherche (mode démonstration) ; il remonte à 100 une fois ce blocage retiré.

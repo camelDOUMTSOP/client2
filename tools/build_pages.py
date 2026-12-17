@@ -44,7 +44,7 @@ def header(current):
     cta_current = ' aria-current="page"' if current == "contact.html" else ""
     return f'''  <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <div class="ribbon" aria-hidden="true"></div>
+    <div class="ribbon" aria-hidden="true"><span class="progress"></span></div>
     <nav class="nav wrap" aria-label="Navigation principale">
       <a class="brand" href="index.html">
         <img src="assets/logo.png" alt="" width="52" height="40">
@@ -94,11 +94,12 @@ FOOTER = f'''  <footer class="site-footer">
       </div>
       <p class="footer-motto">Apprendre • Lire • Penser positivement • S'habituer • Agir</p>
       <div class="footer-base">
-        <span>© 2026 ALPHA STARTUP ACADEMY</span>
-        <span>Ensemble, construisons l'Afrique de demain !</span>
+        <span>© 2026 ALPHA STARTUP ACADEMY · Ensemble, construisons l'Afrique de demain !</span>
+        <span>Maquette de démonstration : site non finalisé, reproduction interdite.</span>
       </div>
     </div>
   </footer>
+  <div class="demo-badge" role="note"><span class="dot" aria-hidden="true"></span>Version de démonstration</div>
   <script src="main.js" defer></script>
 '''
 
@@ -108,11 +109,12 @@ def page(filename, title, description, body):
 <html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.remove("no-js")</script>
+  <script>document.documentElement.classList.remove("no-js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="theme-color" content="#0a1f44">
+  <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:image" content="assets/photos/salle-formation.jpg">
@@ -219,9 +221,9 @@ page("index.html",
           </div>
         </div>
         <ul class="facts" aria-label="En bref">
-          <li><strong>90 jours</strong><span>Programme en 3 étapes</span></li>
-          <li><strong>8 domaines</strong><span>d'expertise enseignés</span></li>
-          <li><strong>5 000 FCFA</strong><span>pour l'inscription</span></li>
+          <li><strong><span data-count="90">90</span> jours</strong><span>Programme en 3 étapes</span></li>
+          <li><strong><span data-count="8">8</span> domaines</strong><span>d'expertise enseignés</span></li>
+          <li><strong><span data-count="5000">5 000</span> FCFA</strong><span>pour l'inscription</span></li>
           <li><strong>Lun – sam</strong><span>de 8 h à 16 h, à Pala</span></li>
         </ul>
       </div>
