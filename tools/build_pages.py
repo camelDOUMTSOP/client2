@@ -43,7 +43,6 @@ def header(current):
     )
     cta_current = ' aria-current="page"' if current == "contact.html" else ""
     return f'''  <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="mockbar" role="note">Maquette de proposition : les éléments encadrés en rouge sont à confirmer par le client.</div>
   <header class="site-header">
     <div class="ribbon" aria-hidden="true"></div>
     <nav class="nav wrap" aria-label="Navigation principale">
@@ -106,7 +105,7 @@ FOOTER = f'''  <footer class="site-footer">
 
 def page(filename, title, description, body):
     html = f'''<!DOCTYPE html>
-<html lang="fr" class="no-js is-mockup">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.remove("no-js")</script>
@@ -404,7 +403,7 @@ page("formation.html",
             <li>Formation en présentiel au centre, à Pala</li>
             <li>{HORAIRES}</li>
             <li>Guides pratiques et accompagnement personnalisé inclus</li>
-            <li><span class="tbc" data-flag-text="contenu.attestation">Attestation remise en fin de parcours</span></li>
+            <li>Attestation remise à la fin du programme</li>
           </ul>
         </div>
         <div class="price-table">
@@ -442,8 +441,7 @@ page("services.html",
               <li>Design marketing</li><li>Supports promotionnels digitaux &amp; commerciaux</li>
             </ul>
           </div>
-          <div class="tbc-block" data-flag="contenu.realisations">
-            <span class="tbc-note">Réalisations de l'équipe : à confirmer</span>
+          <div>
             <div class="portfolio">
               <figure>{img("assets/realisations/presentation-institutionnelle.jpg", "Affiche de présentation institutionnelle ALPHA STARTUP ACADEMY", 720, 1080)}</figure>
               <figure>{img("assets/realisations/flyer-domaines.jpg", "Flyer des domaines d'expertise", 404, 972)}</figure>
@@ -500,9 +498,8 @@ books_html = "\n".join(
     f'''          <li class="product">
             <div class="cover">{img(src, f"Couverture du livre {t}", w, h)}</div>
             <span class="kind-label">{k}</span>
-            <h3>{f'<span class="tbc" data-flag-text="contenu.titre_auto_education">{t}</span>' if flag else t}</h3>
+            <h3>{t}</h3>
             <p>{d}<br>{a}</p>
-            <span class="price tbc" data-flag-text="contenu.prix_produits">Prix sur demande</span>
           </li>'''
     for src, w, h, k, t, d, a, flag in BOOKS
 )
@@ -560,7 +557,7 @@ page("vente.html",
       <div class="wrap two-col">
         <div>
           <h2>Comment commander ?</h2>
-          <p>Écrivez-nous en indiquant le livre ou le produit souhaité. Nous vous confirmons le prix, le moyen de paiement et le mode de livraison (version papier ou fichier numérique).</p>
+          <p>Écrivez-nous en indiquant le livre ou le produit souhaité. Nous vous indiquons le prix, le moyen de paiement et le mode de livraison (version papier ou fichier numérique).</p>
         </div>
         <div class="btn-row" style="align-self:center">
           {wa_button("Bonjour, je souhaite commander un livre ou un produit numérique.", "Commander sur WhatsApp")}
@@ -665,7 +662,7 @@ page("contact.html",
             <li><span class="k">Téléphone</span><span class="v"><a href="tel:+{digits(TEL1)}">{TEL1}</a><br><a href="tel:+{digits(TEL2)}">{TEL2}</a></span></li>
             <li><span class="k">WhatsApp</span><span class="v"><a href="{wa_url("Bonjour ALPHA STARTUP ACADEMY,")}" target="_blank" rel="noopener">{WA1}</a><br><a href="https://wa.me/{digits(WA2)}" target="_blank" rel="noopener">{WA2}</a></span></li>
             <li><span class="k">E-mail</span><span class="v"><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
-            <li><span class="k">Adresse</span><span class="v">Pala, République du Tchad<br><span class="tbc" data-c="contact.adresse_precise">Mairie de Pala</span></span></li>
+            <li><span class="k">Adresse</span><span class="v">Pala, République du Tchad<br>Mairie de Pala</span></li>
             <li><span class="k">Horaires</span><span class="v">{HORAIRES}</span></li>
           </ul>
           <div class="btn-row">
