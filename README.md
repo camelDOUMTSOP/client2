@@ -25,6 +25,12 @@ tools/build_pages.py       Génère les 7 pages HTML : tous les textes sont ici
 screenshots/               Captures bureau (1280 px) et mobile (375 px)
 ```
 
+## En ligne
+
+https://alpha-startup-academy.pages.dev
+
+Le projet Cloudflare Pages « alpha-startup-academy » est relié à ce dépôt GitHub (branche `claude/busy-cannon-8i5sby`, dossier publié `site`) : chaque `git push` sur cette branche redéploie le site automatiquement.
+
 ## Voir le site en local
 
 ```bash
@@ -47,9 +53,7 @@ python3 tools/build_pages.py
 
 ### Marqueurs « à confirmer » : `site/content.json`
 
-- Un élément encore à valider est encadré en rouge avec l'étiquette « à confirmer ».
-- Passez `"confirme": true` sur l'élément une fois validé : le marqueur disparaît.
-- `"maquette": false` masque tous les marqueurs et le bandeau rouge, pour la mise en ligne définitive.
+Le mode maquette est désactivé (`"maquette": false`) et toutes les valeurs sont validées. Pour signaler de nouveau une valeur à vérifier, ajoutez la classe `tbc` à l'élément dans `tools/build_pages.py`, passez `"maquette": true`, puis régénérez les pages.
 - Pour tester sans modifier le fichier, ajoutez `?maquette=0` (masquer) ou `?maquette=1` (afficher) à la fin de l'URL.
 
 ### Photos
