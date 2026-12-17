@@ -104,6 +104,21 @@ FOOTER = f'''  <footer class="site-footer">
 '''
 
 
+DEMO_LOCK = '''    <section class="demo-lock" aria-labelledby="demo-lock-titre">
+      <div class="demo-lock-content" aria-hidden="true" inert>
+{rest}
+      </div>
+      <div class="demo-lock-card">
+        <span class="demo-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="eyebrow">Aperçu limité</span>
+        <h2 id="demo-lock-titre">La suite de cette page est réservée à la <em class="hl">version finale</em></h2>
+        <p>Cette démonstration présente la direction visuelle du site. Le contenu complet, les textes définitifs et les photos validées seront intégrés après accord sur le projet.</p>
+        <a class="btn btn--primary" href="index.html">Revenir à l'accueil</a>
+      </div>
+    </section>
+'''
+
+
 def page(filename, title, description, body):
     html = f'''<!DOCTYPE html>
 <html lang="fr" class="no-js">
@@ -129,6 +144,10 @@ def page(filename, title, description, body):
 {FOOTER}</body>
 </html>
 '''
+    if "<!--DEMO-LOCK-->" in html:
+        before, after = html.split("<!--DEMO-LOCK-->")
+        rest, tail = after.split("  </main>", 1)
+        html = before + DEMO_LOCK.replace("{rest}", rest) + "  </main>" + tail
     (OUT / filename).write_text(html, encoding="utf-8")
 
 
@@ -159,7 +178,7 @@ CTA_BAND = f'''    <section class="section">
       <div class="wrap">
         <div class="cta-band on-dark">
           <div>
-            <h2>Votre avenir professionnel mérite plus qu'une simple information.</h2>
+            <h2>Votre avenir professionnel mérite plus qu'une <em class="hl">simple information.</em></h2>
             <p>Il mérite une stratégie, des compétences et un accompagnement de qualité.</p>
           </div>
           <div class="btn-row">
@@ -192,7 +211,7 @@ FOUNDER = f'''    <section class="section">
         <div class="founder-photo">{img("assets/photos/fondateur.jpg", "Portrait de Ndormadji M. Franklin, responsable du centre", 1080, 1080)}</div>
         <div>
           <span class="eyebrow">Le fondateur</span>
-          <h2>Ndormadji M. Franklin</h2>
+          <h2>Ndormadji M. <em class="hl">Franklin</em></h2>
           <p class="role">Responsable du centre · Formateur en informatique bureautique · Auteur</p>
           <p>Entrepreneur et créateur digital, il a fondé ALPHA STARTUP ACADEMY pour transmettre aux jeunes et aux porteurs de projet de Pala les compétences qui permettent de lancer et de faire grandir une activité. Il est aussi l'auteur de plusieurs ouvrages, disponibles dans notre boutique.</p>
           <div class="btn-row">
@@ -234,7 +253,7 @@ page("index.html",
         {img("assets/logo-complet.jpg", "Logo ALPHA STARTUP ACADEMY, l'école des leaders africains", 640, 618, extra=' class="intro-logo"')}
         <div>
           <span class="eyebrow">Qui sommes-nous</span>
-          <h2>Une plateforme entrepreneuriale, éducative et digitale</h2>
+          <h2>Une plateforme <em class="hl">entrepreneuriale, éducative et digitale</em></h2>
           <p class="lead">ALPHA STARTUP ACADEMY est spécialisée dans la formation professionnelle, les services créatifs et numériques, et la vente de solutions de connaissance.</p>
           <p>Notre mission : aider les particuliers, entrepreneurs, startups, professionnels et entreprises à développer les compétences, les outils et les ressources nécessaires pour réussir dans l'économie moderne.</p>
           <p class="motto">Apprenez. Créez. Développez. Monétisez.</p>
@@ -246,7 +265,7 @@ page("index.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Nos domaines d'activités</span>
-          <h2>Trois pôles pour avancer</h2>
+          <h2>Trois pôles pour <em class="hl">avancer</em></h2>
           <p class="lead">Se former, confier la création de vos supports ou accéder à des ressources pour continuer à progresser.</p>
         </div>
         <div class="paths">
@@ -286,7 +305,7 @@ page("index.html",
         <div class="feature-media">{img("assets/photos/evenement.jpg", "Le fondateur entouré de deux partenaires lors d'un événement", 961, 1080, extra=' style="object-position:center 12%"')}</div>
         <div class="feature-card">
           <span class="eyebrow">Le programme phare</span>
-          <h2>90 jours, trois étapes</h2>
+          <h2><em class="hl">90 jours</em>, trois étapes</h2>
           <ol class="steps">
             <li><span class="n">01</span><div><strong>Mentalité &amp; Business</strong><span>Mentalité de réussite, discipline, modèle économique.</span></div></li>
             <li><span class="n">02</span><div><strong>Maîtriser les intelligences artificielles</strong><span>ChatGPT pour le business, contenus, automatisation.</span></div></li>
@@ -303,7 +322,7 @@ page("index.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Nos engagements</span>
-          <h2>Pourquoi choisir ALPHA STARTUP ACADEMY ?</h2>
+          <h2>Pourquoi choisir <em class="hl">ALPHA STARTUP ACADEMY</em> ?</h2>
         </div>
         {why_list()}
       </div>
@@ -357,7 +376,7 @@ months_html = "\n".join(
 page("formation.html",
      "Formation 90 jours | ALPHA STARTUP ACADEMY",
      "Programme de 90 jours à Pala : mentalité et business, intelligences artificielles, compétences digitales et monétisation. Inscription 5 000 FCFA.",
-     f'''{page_head("Formation", "Développez des compétences utiles, modernes et rentables",
+     f'''{page_head("Formation", "Développez des compétences <em class='hl'>utiles, modernes et rentables</em>",
                "Des formations pratiques, accessibles et adaptées aux réalités du marché actuel, avec un programme phare de 90 jours.",
                "assets/photos/remise-attestations.jpg", "Remise d'attestations de formation au centre", 1080, 1080)}
 
@@ -365,7 +384,7 @@ page("formation.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Programme de 90 jours</span>
-          <h2 id="prog">Un parcours en trois étapes</h2>
+          <h2 id="prog">Un parcours en <em class="hl">trois étapes</em></h2>
           <p class="lead">Un parcours conçu pour poser les bases de l'entrepreneuriat, maîtriser les outils d'intelligence artificielle, puis mettre ces compétences au service d'une activité.</p>
         </div>
         <div class="timeline">
@@ -378,11 +397,12 @@ page("formation.html",
       </div>
     </section>
 
+<!--DEMO-LOCK-->
     <section class="section section--tint" aria-labelledby="dom">
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Ce que vous apprenez</span>
-          <h2 id="dom">Nos 8 domaines d'expertise</h2>
+          <h2 id="dom">Nos <em class="hl">8 domaines</em> d'expertise</h2>
         </div>
         <ul class="domains">
 {dom_items}
@@ -399,7 +419,7 @@ page("formation.html",
       <div class="wrap pricing">
         <div>
           <span class="eyebrow">Tarif</span>
-          <h2 id="tarif-titre">Frais de formation</h2>
+          <h2 id="tarif-titre">Frais de <em class="hl">formation</em></h2>
           <p>Une inscription unique, puis une mensualité pour chacun des trois mois du programme.</p>
           <ul class="checklist">
             <li>Formation en présentiel au centre, à Pala</li>
@@ -426,7 +446,7 @@ page("formation.html",
 page("services.html",
      "Services | ALPHA STARTUP ACADEMY",
      "Création de logos, flyers, affiches, bannières, cartes de visite, branding, secrétariat bureautique et pages Facebook professionnelles à Pala.",
-     f'''{page_head("Services", "Donnez une image professionnelle à votre marque",
+     f'''{page_head("Services", "Donnez une image <em class='hl'>professionnelle</em> à votre marque",
                "Votre image influence votre crédibilité. Nous accompagnons entrepreneurs, entreprises, projets et organisations dans la création d'une identité visuelle moderne et professionnelle.",
                "assets/photos/digital-ordinateur.jpg", "Membre de l'équipe travaillant sur un ordinateur portable", 983, 1080)}
 
@@ -435,7 +455,7 @@ page("services.html",
         <article class="service">
           <div>
             <span class="tag">01 · Design &amp; communication visuelle</span>
-            <h2>Identité visuelle et supports</h2>
+            <h2><em class="hl">Identité visuelle</em> et supports</h2>
             <p>Nous concevons des visuels qui ne se limitent pas à être beaux : des supports pensés pour renforcer votre image, attirer l'attention et valoriser votre activité.</p>
             <ul class="chips">
               <li>Logos professionnels</li><li>Flyers &amp; visuels publicitaires</li><li>Bannières &amp; couvertures réseaux sociaux</li>
@@ -451,11 +471,15 @@ page("services.html",
             </div>
           </div>
         </article>
-
+      </div>
+    </section>
+<!--DEMO-LOCK-->
+    <section class="section">
+      <div class="wrap">
         <article class="service service--flip">
           <div>
             <span class="tag">02 · Bureautique</span>
-            <h2>Secrétariat bureautique</h2>
+            <h2>Secrétariat <em class="hl">bureautique</em></h2>
             <p>Saisie, mise en forme et impression de vos documents professionnels et administratifs, avec soin et dans les délais convenus.</p>
             <ul class="chips">
               <li>Microsoft Office</li><li>Rédaction administrative</li><li>CV et lettres</li><li>Gestion documentaire</li><li>Tableaux</li><li>Impression</li>
@@ -467,7 +491,7 @@ page("services.html",
         <article class="service">
           <div>
             <span class="tag">03 · Présence en ligne</span>
-            <h2>Pages Facebook professionnelles</h2>
+            <h2>Pages Facebook <em class="hl">professionnelles</em></h2>
             <p>Une page claire et complète pour présenter votre activité et être contacté facilement par vos clients.</p>
             <ul class="chips">
               <li>Création de la page</li><li>Photo de profil et couverture</li><li>Description et coordonnées</li><li>Premières publications</li>
@@ -523,7 +547,7 @@ soon_html = "\n".join(
 page("vente.html",
      "Livres et produits numériques | ALPHA STARTUP ACADEMY",
      "Livres de Franklin Ndormadji, e-books, guides, formations en ligne et outils professionnels proposés par ALPHA STARTUP ACADEMY.",
-     f'''{page_head("Vente", "Accédez à des ressources conçues pour votre croissance",
+     f'''{page_head("Vente", "Accédez à des ressources conçues pour <em class='hl'>votre croissance</em>",
                "Parce que l'apprentissage doit rester accessible, nous développons et commercialisons des ressources éducatives, digitales et entrepreneuriales pour accompagner votre progression.",
                "assets/photos/bibliotheque.jpg", "Rayonnages de livres dans une bibliothèque", 1080, 1080)}
 
@@ -531,7 +555,7 @@ page("vente.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">La boutique</span>
-          <h2>Livres de Franklin Ndormadji</h2>
+          <h2>Livres de <em class="hl">Franklin Ndormadji</em></h2>
           <p class="lead">Des contenus conçus pour transmettre des connaissances applicables et des méthodes concrètes.</p>
         </div>
         <ul class="cats" aria-label="Catégories">
@@ -543,11 +567,12 @@ page("vente.html",
       </div>
     </section>
 
+<!--DEMO-LOCK-->
     <section class="section section--tint">
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Prochainement</span>
-          <h2>Formations en ligne et outils</h2>
+          <h2>Formations en ligne <em class="hl">et outils</em></h2>
         </div>
         <ul class="products">
 {soon_html}
@@ -558,7 +583,7 @@ page("vente.html",
     <section class="section">
       <div class="wrap two-col">
         <div>
-          <h2>Comment commander ?</h2>
+          <h2>Comment <em class="hl">commander</em> ?</h2>
           <p>Écrivez-nous en indiquant le livre ou le produit souhaité. Nous vous indiquons le prix, le moyen de paiement et le mode de livraison (version papier ou fichier numérique).</p>
         </div>
         <div class="btn-row" style="align-self:center">
@@ -589,7 +614,7 @@ gallery_html = "\n".join(
 page("a-propos.html",
      "À propos | ALPHA STARTUP ACADEMY",
      "Mission, vision et engagements d'ALPHA STARTUP ACADEMY, l'école des leaders africains à Pala (Tchad).",
-     f'''{page_head("À propos", "L'école des leaders africains",
+     f'''{page_head("À propos", "L'école des <em class='hl'>leaders africains</em>",
                "Nous formons une nouvelle génération de leaders, d'entrepreneurs et d'innovateurs capables de transformer leurs idées en impact durable pour l'Afrique.",
                "assets/photos/salle-formation.jpg", "Salle de formation aux couleurs d'ALPHA STARTUP ACADEMY", 1024, 558)}
 
@@ -597,24 +622,25 @@ page("a-propos.html",
       <div class="wrap two-col">
         <div>
           <span class="eyebrow">Notre mission</span>
-          <h2>Développer les compétences pour réussir dans l'économie moderne</h2>
+          <h2>Développer les compétences pour réussir dans <em class="hl">l'économie moderne</em></h2>
           <p>Aider les particuliers, entrepreneurs, startups, professionnels et entreprises à développer les compétences, les outils et les ressources nécessaires pour réussir dans l'économie moderne.</p>
           <p>Dans un monde où les opportunités évoluent rapidement, nous proposons des solutions concrètes, accessibles et orientées résultats pour permettre à chacun de se former, se professionnaliser, créer de la valeur et construire une activité durable.</p>
         </div>
         <div>
           <span class="eyebrow">Notre vision</span>
-          <h2>Une génération d'Africains mieux formés et plus autonomes</h2>
+          <h2>Une génération d'Africains <em class="hl">mieux formés et plus autonomes</em></h2>
           <p>Construire une génération d'Africains mieux formés, plus compétents, plus autonomes et capables de transformer leurs idées, leurs talents et leurs ambitions en opportunités réelles.</p>
           <p>Notre objectif n'est pas seulement d'enseigner : nous formons des personnes capables de comprendre, d'appliquer, de monétiser et d'évoluer durablement.</p>
         </div>
       </div>
     </section>
 
+<!--DEMO-LOCK-->
     <section class="section section--tint">
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Nos piliers</span>
-          <h2>Ce qui guide notre action</h2>
+          <h2>Ce qui <em class="hl">guide</em> notre action</h2>
         </div>
         <ul class="pillars">
 {pillars_html}
@@ -626,7 +652,7 @@ page("a-propos.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Nos engagements</span>
-          <h2>Pourquoi choisir ALPHA STARTUP ACADEMY ?</h2>
+          <h2>Pourquoi choisir <em class="hl">ALPHA STARTUP ACADEMY</em> ?</h2>
         </div>
         {why_list()}
       </div>
@@ -638,7 +664,7 @@ page("a-propos.html",
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">En images</span>
-          <h2>La vie du centre</h2>
+          <h2>La vie <em class="hl">du centre</em></h2>
         </div>
         <div class="gallery">
 {gallery_html}
@@ -652,7 +678,7 @@ page("a-propos.html",
 page("contact.html",
      "Contact | ALPHA STARTUP ACADEMY",
      f"Contacter ALPHA STARTUP ACADEMY à Pala (Tchad) : {TEL1}, WhatsApp {WA1}, {EMAIL}.",
-     f'''{page_head("Contact", "Parlons de votre projet",
+     f'''{page_head("Contact", "Parlons de <em class='hl'>votre projet</em>",
                "Inscription, devis ou commande : appelez-nous, écrivez-nous sur WhatsApp ou passez au centre à Pala.",
                "assets/photos/bureau.jpg", "Bureau du centre ALPHA STARTUP ACADEMY", 944, 1080)}
 
@@ -674,7 +700,7 @@ page("contact.html",
           </div>
         </div>
         <div class="contact-card" id="inscription">
-          <h2>S'inscrire à la formation</h2>
+          <h2>S'inscrire à la <em class="hl">formation</em></h2>
           <p>Pour réserver votre place dans le programme de 90 jours, envoyez-nous :</p>
           <ul class="checklist">
             <li>votre nom et prénom ;</li>

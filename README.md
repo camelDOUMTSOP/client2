@@ -29,7 +29,7 @@ screenshots/               Captures bureau (1280 px) et mobile (375 px)
 
 https://alpha-startup-academy.pages.dev
 
-Le projet Cloudflare Pages « alpha-startup-academy » est relié à ce dépôt GitHub (branche `claude/busy-cannon-8i5sby`, dossier publié `site`) : chaque `git push` sur cette branche redéploie le site automatiquement.
+Le projet Cloudflare Pages « alpha-startup-academy » est relié à ce dépôt GitHub (branche `claude/busy-cannon-8i5sby`, dossier publié `site`) : le déploiement automatique au `git push` ne se déclenche pas pour l'instant (accès GitHub de Cloudflare à vérifier) : lancer un déploiement depuis le tableau de bord Cloudflare (Deployments › Create deployment) ou via l'API après chaque push.
 
 ## Statut « démonstration »
 
@@ -37,9 +37,10 @@ Le site en ligne est une maquette de présentation, pas un site livré :
 
 - un badge « Version de démonstration » reste affiché en bas à gauche de chaque page ;
 - le pied de page indique « Maquette de démonstration : site non finalisé, reproduction interdite » ;
-- les pages portent `noindex, nofollow` et `robots.txt` bloque tous les robots : le site n'apparaît pas sur Google.
+- les pages portent `noindex, nofollow` et `robots.txt` bloque tous les robots : le site n'apparaît pas sur Google ;
+- l'accueil et le contact sont complets, mais les pages Formation, Services, Vente et À propos ne montrent que leur début : la suite est floutée sous une carte « Aperçu limité » (marqueur `<!--DEMO-LOCK-->` dans `tools/build_pages.py`).
 
-À la livraison, retirer ces trois éléments dans `tools/build_pages.py` (badge, mention du pied de page, balise robots) et vider `site/robots.txt`.
+À la livraison, retirer ces éléments dans `tools/build_pages.py` (badge, mention du pied de page, balise robots, marqueurs `<!--DEMO-LOCK-->`) et vider `site/robots.txt`.
 
 ## Animations
 
