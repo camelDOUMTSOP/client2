@@ -107,3 +107,9 @@ Les couleurs sont relevées sur le logo et les flyers, et déclarées en haut de
 - Menu mobile testé sur les 6 pages.
 - Aucun lien interne cassé, aucune image manquante, aucune erreur dans la console.
 - Lighthouse (avec les animations) : performance 98 à 100, accessibilité et bonnes pratiques à 100, CLS 0. Le SEO est à 66 uniquement à cause du blocage volontaire des moteurs de recherche (mode démonstration) ; il remonte à 100 une fois ce blocage retiré.
+
+---
+
+## Autre projet du dépôt : DIGITAL GLASS
+
+Le dossier `digital-glass/` contient une maquette indépendante (HTML/CSS/JS sans build) pour DIGITAL GLASS. Voir `digital-glass/README.md`. Captures : `screenshots/digital-glass/`.

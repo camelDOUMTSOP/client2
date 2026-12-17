@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-labelledby="t">
+  <title id="t">DIGITAL GLASS (logo provisoire)</title>
+  <!-- LOGO PROVISOIRE : à remplacer par le fichier fourni par le client (même nom : assets/logo.svg ou assets/logo.png). -->
+  <g transform="translate(2 6)">
+    <path d="M6 0h22l-6 36H0z" fill="#0B2A5B"/>
+    <path d="M18 0h16l-6 36H12z" fill="#C0C6CC" opacity=".85"/>
+    <path d="M21 4h3l-4 24h-3z" fill="#C9A227"/>
+  </g>
+  <text x="46" y="23" font-family="Outfit, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2.4" fill="#0B2A5B">DIGITAL</text>
+  <text x="46" y="41" font-family="Outfit, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="7.2" fill="#5A6472">GLASS</text>
+</svg>
