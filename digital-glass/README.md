@@ -18,6 +18,14 @@ _headers                 X-Robots-Tag: noindex, nofollow (Cloudflare Pages)
 robots.txt               Disallow: /
 ```
 
+## En ligne
+
+https://digital-glass-maquette-8i2.pages.dev
+
+Projet Cloudflare Pages `digital-glass-maquette`, relié à ce dépôt GitHub (branche `claude/pensive-fermi-dvhjes`, dossier publié `digital-glass`, aucune commande de build). Chaque `git push` sur cette branche redéploie le site. Les `README.md` sont aussi publiés tels quels (sans données sensibles).
+
+Pour relancer un déploiement sans push : tableau de bord Cloudflare › Workers & Pages › `digital-glass-maquette` › Deployments, ou l'API `POST /accounts/{account_id}/pages/projects/digital-glass-maquette/deployments`.
+
 ## Voir en local
 
 ```bash
