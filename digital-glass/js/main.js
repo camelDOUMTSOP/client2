@@ -91,7 +91,10 @@
     var afficher = function (bouton) {
       var figure = bouton.closest("figure");
       cible.innerHTML = "";
-      cible.appendChild(figure.querySelector(".visuel").cloneNode(true));
+      var copie = figure.querySelector(".visuel").cloneNode(true);
+      var img = copie.querySelector("img");
+      if (img) { img.sizes = "(min-width: 1024px) 58rem, 100vw"; img.loading = "eager"; }
+      cible.appendChild(copie);
       legende.innerHTML = figure.querySelector("figcaption").innerHTML;
       dernierOuvreur = bouton;
     };

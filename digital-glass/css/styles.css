@@ -15,11 +15,11 @@
   /* --- Bandeau de maquette : mettre 0 pour le supprimer sur tout le site --- */
   --maquette: 1;
 
-  /* Palette (valeurs par défaut : logo définitif non fourni, à ajuster) */
-  --bleu-marine: #0B2A5B;   /* boutons, sections fortes */
-  --bleu-marine-fonce: #071D40;
-  --argent: #C0C6CC;        /* séparateurs, bordures */
-  --or: #C9A227;            /* petits détails uniquement, jamais en texte courant */
+  /* Palette extraite du logo (assets/logo.png) */
+  --bleu-marine: #011B44;   /* boutons, sections fortes (16,6:1 sur blanc) */
+  --bleu-marine-fonce: #00112D;
+  --argent: #BDBEC2;        /* séparateurs, bordures */
+  --or: #CBA240;            /* petits détails uniquement, jamais en texte courant */
   --blanc: #FFFFFF;
   --texte: #1A1F2B;
   --texte-doux: #4A5363;    /* 7,9:1 sur blanc */
@@ -29,10 +29,10 @@
   --police: "Outfit", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --rayon: 4px;
   --largeur: 72rem;
-  --ombre: 0 1px 2px rgb(11 42 91 / .06), 0 8px 24px rgb(11 42 91 / .08);
+  --ombre: 0 1px 2px rgb(1 27 68 / .06), 0 8px 24px rgb(1 27 68 / .08);
 
   --bandeau-h: calc(var(--maquette) * 2rem);
-  --entete-h: 4.25rem;
+  --entete-h: 4.5rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -120,7 +120,9 @@ ul { padding-left: 1.2em; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: var(--entete-h);
 }
-.entete__logo img { width: 168px; height: auto; }
+.entete__logo { display: block; padding-block: .35rem; }
+.entete__logo img { width: auto; height: 54px; }
+@media (min-width: 1024px) { .entete__logo img { height: 62px; } }
 
 .menu-bouton {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -265,14 +267,14 @@ ul { padding-left: 1.2em; }
 }
 
 /* Motifs de simulation (aucune photo : rendus abstraits en CSS) */
-.motif-1 { background: radial-gradient(circle at 30% 35%, #3E6FA8 0 18%, transparent 19%), radial-gradient(circle at 68% 62%, #C9A227 0 12%, transparent 13%), linear-gradient(160deg, #0B2A5B, #2B5E96 55%, #A9C2DB); }
-.motif-2 { background: repeating-linear-gradient(90deg, #0B2A5B 0 14px, #F3F5F7 14px 28px), #F3F5F7; opacity: .9; }
-.motif-3 { background: radial-gradient(#0B2A5B 28%, transparent 30%) 0 0 / 18px 18px, linear-gradient(180deg, #E9EEF3, #BFCCDA); }
-.motif-4 { background: conic-gradient(from 210deg at 50% 110%, #0B2A5B, #6E8FB4, #E3C76B, #8C6A12, #0B2A5B); }
-.motif-5 { background: linear-gradient(135deg, transparent 0 46%, #C9A227 46% 47.5%, transparent 47.5%), repeating-linear-gradient(45deg, #DCE4EC 0 22px, #C3D0DD 22px 44px); }
-.motif-6 { background: radial-gradient(ellipse at 50% 120%, #F5E6B8, transparent 60%), linear-gradient(180deg, #1C3D6E, #0B2A5B 60%, #071D40); }
-.motif-7 { background: repeating-radial-gradient(circle at 20% 80%, #0B2A5B 0 6px, #E9EEF3 6px 20px); }
-.motif-8 { background: linear-gradient(90deg, #E9EEF3 0 33%, #0B2A5B 33% 66%, #C0C6CC 66%); }
+.motif-1 { background: radial-gradient(circle at 30% 35%, #3E6FA8 0 18%, transparent 19%), radial-gradient(circle at 68% 62%, #CBA240 0 12%, transparent 13%), linear-gradient(160deg, #011B44, #2B5E96 55%, #A9C2DB); }
+.motif-2 { background: repeating-linear-gradient(90deg, #011B44 0 14px, #F3F5F7 14px 28px), #F3F5F7; opacity: .9; }
+.motif-3 { background: radial-gradient(#011B44 28%, transparent 30%) 0 0 / 18px 18px, linear-gradient(180deg, #E9EEF3, #BFCCDA); }
+.motif-4 { background: conic-gradient(from 210deg at 50% 110%, #011B44, #6E8FB4, #E3C76B, #8C6A12, #011B44); }
+.motif-5 { background: linear-gradient(135deg, transparent 0 46%, #CBA240 46% 47.5%, transparent 47.5%), repeating-linear-gradient(45deg, #DCE4EC 0 22px, #C3D0DD 22px 44px); }
+.motif-6 { background: radial-gradient(ellipse at 50% 120%, #F5E6B8, transparent 60%), linear-gradient(180deg, #1C3D6E, #011B44 60%, #00112D); }
+.motif-7 { background: repeating-radial-gradient(circle at 20% 80%, #011B44 0 6px, #E9EEF3 6px 20px); }
+.motif-8 { background: linear-gradient(90deg, #E9EEF3 0 33%, #011B44 33% 66%, #BDBEC2 66%); }
 
 /* ---------- Hero ---------- */
 .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); background: linear-gradient(180deg, var(--fond-clair), var(--blanc)); border-bottom: 1px solid var(--argent); }
@@ -294,7 +296,7 @@ ul { padding-left: 1.2em; }
 .porte--part { background: var(--blanc); border: 1px solid var(--argent); }
 .porte h3 { font-size: clamp(1.4rem, 3vw, 1.75rem); }
 .porte ul { margin: 0 0 1.75rem; padding: 0; list-style: none; flex: 1; }
-.porte li { padding: .55rem 0 .55rem 1.4rem; border-bottom: 1px solid rgb(192 198 204 / .45); position: relative; }
+.porte li { padding: .55rem 0 .55rem 1.4rem; border-bottom: 1px solid rgb(189 190 194 / .45); position: relative; }
 .porte li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: .6rem; height: 2px; background: var(--or); }
 .porte .bouton { align-self: flex-start; }
 
@@ -353,7 +355,7 @@ ul { padding-left: 1.2em; }
   width: min(100% - 2rem, 60rem); max-height: calc(100vh - 2rem); padding: 0; border: 0; border-radius: var(--rayon);
   background: var(--blanc); color: var(--texte); box-shadow: 0 20px 60px rgb(0 0 0 / .35);
 }
-.lightbox::backdrop { background: rgb(7 29 64 / .85); }
+.lightbox::backdrop { background: rgb(0 17 45 / .85); }
 .lightbox__corps { padding: 3.75rem 1rem 1rem; }
 .lightbox .visuel { aspect-ratio: 16 / 10; }
 .lightbox__barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 0 0; }
@@ -371,7 +373,7 @@ ul { padding-left: 1.2em; }
 .avant-apres { position: relative; aspect-ratio: 16 / 9; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--argent); background: #DDE3E9; --position: 50%; }
 .avant-apres__calque { position: absolute; inset: 0; }
 .avant-apres__nu { background: linear-gradient(180deg, #E6EDF3, #C8D5E1); }
-.avant-apres__nu::before { content: ""; position: absolute; inset: 8% 6%; border: 1px solid rgb(11 42 91 / .18); background: rgb(255 255 255 / .25); }
+.avant-apres__nu::before { content: ""; position: absolute; inset: 8% 6%; border: 1px solid rgb(1 27 68 / .18); background: rgb(255 255 255 / .25); }
 .avant-apres__imprime { clip-path: inset(0 0 0 var(--position)); }
 .avant-apres__imprime .visuel__motif { inset: 8% 6%; }
 .avant-apres__libelle {
@@ -382,7 +384,7 @@ ul { padding-left: 1.2em; }
 .avant-apres__libelle--imprime { right: .75rem; }
 .avant-apres__ligne {
   position: absolute; top: 0; bottom: 0; left: var(--position); width: 2px; margin-left: -1px; background: var(--blanc); z-index: 2; pointer-events: none;
-  box-shadow: 0 0 0 1px rgb(11 42 91 / .25);
+  box-shadow: 0 0 0 1px rgb(1 27 68 / .25);
 }
 .avant-apres__ligne::after {
   content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -502,11 +504,11 @@ ul { padding-left: 1.2em; }
 @media (min-width: 768px) { .pied__grille { grid-template-columns: 1.3fr 1fr 1fr; } }
 @media (min-width: 1024px) { .pied__grille { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .pied__logo { display: inline-block; background: var(--blanc); padding: .7rem .9rem; border-radius: var(--rayon); margin-bottom: 1rem; }
-.pied__logo img { width: 168px; height: auto; }
+.pied__logo img { width: 150px; height: auto; }
 .pied h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--blanc); margin-bottom: 1rem; }
 .pied ul { list-style: none; padding: 0; margin: 0; }
 .pied li { padding: .25rem 0; }
-.pied__bas { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(192 198 204 / .3); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; font-size: .88rem; }
+.pied__bas { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(189 190 194 / .3); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; font-size: .88rem; }
 
 /* ---------- Bouton WhatsApp flottant ---------- */
 .whatsapp-flottant {
@@ -533,3 +535,10 @@ ul { padding-left: 1.2em; }
 .visuel--plan { margin-top: 2rem; aspect-ratio: 16 / 10; }
 .fiche--etroite { max-width: 44rem; }
 .coordonnees li > .ph { justify-self: start; }
+
+/* Photos de réalisations */
+.visuel--photo { background: var(--fond-clair); }
+.visuel--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.galerie__ouvrir:hover .visuel--photo img { transform: scale(1.03); }
+.visuel--photo img { transition: transform .4s; }
+.lightbox .visuel--photo img { object-fit: contain; background: #111; }

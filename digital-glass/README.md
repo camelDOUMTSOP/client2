@@ -10,9 +10,10 @@ realisations.html        Galerie filtrable + lightbox
 contact.html             Formulaire de démonstration, WhatsApp, coordonnées, mentions légales
 css/styles.css           Styles (palette et bandeau de maquette en variables CSS en tête de fichier)
 js/main.js               Menu mobile, avant/après, filtres, lightbox, formulaire (chargé en defer)
-assets/logo.svg          LOGO PROVISOIRE : à remplacer par le logo fourni
+assets/logo.png          Logo fourni (monogramme DG + « Digital Glass »), utilisé tel quel
+assets/favicon.png       Icône d'onglet (monogramme du logo) ; apple-touch-icon.png pour iOS
 assets/fonts/            Police Outfit auto-hébergée (licence SIL OFL, voir OFL.txt)
-assets/realisations/     Images de réalisations (vide, voir son README)
+assets/realisations/     Photos de réalisations en WebP (600 et 1200 px), voir son README
 _headers                 X-Robots-Tag: noindex, nofollow (Cloudflare Pages)
 robots.txt               Disallow: /
 ```
@@ -28,8 +29,8 @@ python3 -m http.server 8000
 ## Réglages rapides
 
 - **Bandeau « Maquette de présentation »** : dans `css/styles.css`, passer `--maquette: 1;` à `--maquette: 0;`. Le bandeau disparaît sur toutes les pages (et pour les lecteurs d'écran), l'en-tête remonte en haut.
-- **Palette** : variables `--bleu-marine`, `--argent`, `--or`, `--blanc`, `--texte` en tête de `css/styles.css`. Ce sont les valeurs par défaut du cahier des charges : le logo n'ayant pas été fourni, les couleurs n'ont pas pu en être extraites. À ajuster dès réception du logo.
-- **Logo** : remplacer `assets/logo.svg` par le fichier fourni. S'il s'agit d'un PNG, remplacer `assets/logo.svg` par `assets/logo.png` dans les 4 pages (en-tête, pied de page, favicon) et ajuster `width`/`height`.
+- **Palette** extraite du logo (médiane des pixels de chaque teinte), en variables en tête de `css/styles.css` : bleu marine `#011B44` (boutons, sections fortes, 16,6:1 sur blanc), argent `#BDBEC2` (bordures, séparateurs), or `#CBA240` (filets et survols uniquement), fond `#FFFFFF`, texte `#1A1F2B`.
+- **Logo** : `assets/logo.png`, recadré et réduit à partir du fichier fourni (1600 × 1600 px), sans autre retouche. Le nom du logo est en capitales à empattements ; le site utilise une sans-serif géométrique (Outfit) comme demandé.
 - **Visuels** : voir `assets/realisations/README.md`. Le visuel d'accueil (hero) ne doit pas recevoir `loading="lazy"` (il est affiché immédiatement) ; toutes les autres images, oui.
 - **Étiquettes** : `<span class="etiquette">Simulation</span>` ou `<span class="etiquette etiquette--reel">Réel</span>` (« Réalisation » sur l'accueil).
 - **Formulaire** : non connecté. Pour l'activer, renseigner `action` dans `contact.html` (service de formulaires ou Cloudflare Pages Functions) et retirer le `preventDefault` dans `js/main.js`.
@@ -61,6 +62,20 @@ Le site reste en plus non indexé : `_headers` (X-Robots-Tag) et `robots.txt`.
 
 Note : `README.md` et `assets/realisations/README.md` sont aussi publiés tels quels. Sans conséquence derrière Cloudflare Access ; sinon, les retirer du dossier déployé.
 
+## Photos reçues du client
+
+| Photo | Utilisation |
+|---|---|
+| Logo DG | `assets/logo.png`, `favicon.png`, `apple-touch-icon.png` |
+| Plaque « Atelier » (pictogrammes EPI) | Hero de l'accueil, aperçu accueil, galerie (Signalétique, « Réel »). Logos TAV / groupe retirés par retouche (inpainting) |
+| Série de plaques sur table à rouleaux | Aperçu accueil, Services › Solutions verrières, galerie (Signalétique, « Réel »). 12 logos retirés, photo recadrée |
+| Plaque « Atelier » (2e prise), série vue de dessus, série vue en biais | Non utilisées : doublons des précédentes |
+| Portraits et photos de mariage (4 photos, dont une plaque commémorative nominative) | **Non utilisées** : personnes identifiables. À publier seulement avec l'accord écrit des personnes ; elles iraient dans Cadeaux / Événements |
+| Panneau anniversaire d'une marque de boisson (photo et rendu) | **Non utilisées** : logo et nom d'une marque tierce |
+| Plaque d'un concours de beauté avec logo d'une loterie (rendu) | **Non utilisée** : logos et noms de tiers |
+
+Les fichiers d'origine ne sont pas dans le dépôt ; seuls les dérivés retouchés sont publiés.
+
 ## Placeholders à remplacer
 
 Tous les placeholders sont surlignés en jaune sur le site (classe `ph`). Ils sont tous voulus : aucune donnée n'a été inventée.
@@ -84,10 +99,9 @@ Tous les placeholders sont surlignés en jaune sur le site (classe `ph`). Ils so
 | `[ZONES DE LIVRAISON À CONFIRMER]` | `services.html` (FAQ livraison) |
 | `[CONSIGNE À CONFIRMER]` | `services.html` (entretien) ; tous les conseils d'entretien sont à valider |
 | `[TÉMOIGNAGE CLIENT]`, `[NOM DU CLIENT]`, `[ACTIVITÉ]` | `index.html` (3 cartes « Témoignage à recueillir ») |
-| `[VISUEL À FOURNIR]` | `index.html` (hero, 6 aperçus, avant/après), `services.html` (4 visuels), `realisations.html` (12 visuels) |
+| `[VISUEL À FOURNIR]` | `index.html` (4 aperçus sur 6), `services.html` (3 visuels sur 4), `realisations.html` (10 visuels sur 12) ; l'avant/après de l'accueil reste une simulation |
 | `[PLAN D'ACCÈS À FOURNIR]` | `contact.html` |
 | `[FORME JURIDIQUE]`, `[ADRESSE DU SIÈGE]`, `[NUMÉRO RCCM]`, `[NCC]`, `[NOM DU RESPONSABLE]` | `contact.html` (mentions légales) |
-| Logo provisoire | `assets/logo.svg` (en-tête, pied de page, favicon, JSON-LD) |
 
 Recherche rapide de ce qui reste : `grep -o '\[[^]]*\]' *.html | sort | uniq -c`.
 

@@ -1,6 +1,10 @@
 # Images de réalisations
 
-Dossier vide pour l'instant. Y déposer les photos des pièces produites par DIGITAL GLASS et les simulations de projets.
+Photos des pièces produites par DIGITAL GLASS et simulations de projets.
+
+Déjà en place (logos du client final retirés) :
+- `signaletique-atelier-epi-600.webp` / `-1200.webp` : plaque « Atelier », pictogrammes EPI ;
+- `signaletique-serie-plaques-600.webp` / `-1200.webp` : série de plaques de signalétique intérieure.
 
 ## Quoi déposer
 
@@ -18,10 +22,12 @@ Dossier vide pour l'instant. Y déposer les photos des pièces produites par DIG
 
 ## Remplacer un visuel de simulation
 
-Dans la page HTML, remplacer le bloc `<span class="visuel__motif …"></span><span class="visuel__note">[VISUEL À FOURNIR]</span>` par :
+Dans la page HTML, remplacer tout le bloc `<div class="visuel verre" …>…</div>` de la simulation par :
 
 ```html
-<img src="assets/realisations/decoration-credence-cuisine.webp" alt="Crédence de cuisine imprimée d'un motif …" width="800" height="600" loading="lazy" decoding="async">
+<div class="visuel visuel--photo"><span class="etiquette etiquette--reel">Réel</span><img src="assets/realisations/decoration-credence-cuisine-1200.webp" srcset="assets/realisations/decoration-credence-cuisine-600.webp 600w, assets/realisations/decoration-credence-cuisine-1200.webp 1200w" sizes="(min-width: 1024px) 24rem, (min-width: 480px) 50vw, 100vw" width="1200" height="900" alt="Crédence de cuisine imprimée d'un motif …" loading="lazy" decoding="async"></div>
 ```
 
-puis adapter l'`aria-label` du bloc parent (ou retirer `role="img"` et `aria-label`, l'attribut `alt` suffit) et l'étiquette : `<span class="etiquette etiquette--reel">Réel</span>` pour une pièce produite.
+(Dans la galerie de `realisations.html`, utiliser `<span class="visuel visuel--photo">` au lieu de `<div>`, car le visuel est dans un bouton.) Prévoir deux tailles : 600 et 1200 px de large.
+
+Étiquette : « Réel » dans la galerie, « Réalisation » sur l'accueil ; `<span class="etiquette">Simulation</span>` pour un rendu.
