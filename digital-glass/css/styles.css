@@ -542,3 +542,5 @@ ul { padding-left: 1.2em; }
 .galerie__ouvrir:hover .visuel--photo img { transform: scale(1.03); }
 .visuel--photo img { transition: transform .4s; }
 .lightbox .visuel--photo img { object-fit: contain; background: #111; }
+.visuel--photo img.pos-haut { object-position: 50% 22%; }
+.visuel--photo img.ajuste { object-fit: contain; background: #ECEEF1; }

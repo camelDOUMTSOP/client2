@@ -2,16 +2,14 @@
 
 Photos des pièces produites par DIGITAL GLASS et simulations de projets.
 
-Déjà en place (logos du client final retirés) :
-- `signaletique-atelier-epi-600.webp` / `-1200.webp` : plaque « Atelier », pictogrammes EPI ;
-- `signaletique-serie-plaques-600.webp` / `-1200.webp` : série de plaques de signalétique intérieure.
+Déjà en place : 12 visuels (10 photos de réalisations, 2 rendus de projets). Liste et emplacements dans le `README.md` du site.
 
 ## Quoi déposer
 
 - Photos de pièces **réellement produites** (étiquette « Réel » / « Réalisation » sur le site).
 - Rendus ou montages de projets (étiquette « Simulation »).
 - Une photo **avant / après** du même panneau (verre nu, puis verre imprimé), cadrées à l'identique, pour le comparateur de l'accueil.
-- Pas de personnes identifiables sans leur accord écrit, ni de logo ou de nom d'un client sans son accord.
+- Pour les photos de personnes ou portant le nom d'un client : s'assurer de leur accord avant une mise en ligne publique.
 
 ## Format conseillé
 

@@ -64,17 +64,28 @@ Note : `README.md` et `assets/realisations/README.md` sont aussi publiés tels q
 
 ## Photos reçues du client
 
-| Photo | Utilisation |
-|---|---|
-| Logo DG | `assets/logo.png`, `favicon.png`, `apple-touch-icon.png` |
-| Plaque « Atelier » (pictogrammes EPI) | Hero de l'accueil, aperçu accueil, galerie (Signalétique, « Réel »). Logos TAV / groupe retirés par retouche (inpainting) |
-| Série de plaques sur table à rouleaux | Aperçu accueil, Services › Solutions verrières, galerie (Signalétique, « Réel »). 12 logos retirés, photo recadrée |
-| Plaque « Atelier » (2e prise), série vue de dessus, série vue en biais | Non utilisées : doublons des précédentes |
-| Portraits et photos de mariage (4 photos, dont une plaque commémorative nominative) | **Non utilisées** : personnes identifiables. À publier seulement avec l'accord écrit des personnes ; elles iraient dans Cadeaux / Événements |
-| Panneau anniversaire d'une marque de boisson (photo et rendu) | **Non utilisées** : logo et nom d'une marque tierce |
-| Plaque d'un concours de beauté avec logo d'une loterie (rendu) | **Non utilisée** : logos et noms de tiers |
+Toutes les photos reçues sont publiées, sans retouche (recadrage seulement pour une série, rotation pour la vue de dessus). Ce sont des réalisations du client, étiquetées « Réel » (« Réalisation » sur l'accueil) ; les deux rendus 3D sont étiquetés « Simulation ».
 
-Les fichiers d'origine ne sont pas dans le dépôt ; seuls les dérivés retouchés sont publiés.
+| Fichier (`assets/realisations/`) | Catégorie | Utilisé dans |
+|---|---|---|
+| `signaletique-atelier-epi` | Signalétique · Réel | Hero de l'accueil, galerie |
+| `signaletique-serie-plaques` | Signalétique · Réel | Accueil, Services › Solutions verrières, galerie |
+| `signaletique-plaques-vue-dessus` | Signalétique · Réel | Galerie |
+| `signaletique-serie-plaques-2` | Signalétique · Réel | Galerie |
+| `signaletique-atelier-epi-2` | Signalétique · Réel | Galerie |
+| `evenements-portrait-mariage` | Événements · Réel | Accueil, Services › Photo sur verre, galerie |
+| `evenements-panneau-anniversaire` | Événements · Réel | Accueil, Services › Impression céramique, galerie |
+| `decoration-portrait-couple` | Décoration · Réel | Accueil, galerie |
+| `decoration-portrait-distinction` | Décoration · Réel | Accueil, Services › Décoration sur mesure, galerie |
+| `cadeaux-plaque-hommage` | Cadeaux · Réel | Galerie |
+| `evenements-simulation-panneau-anniversaire` | Événements · Simulation | Galerie |
+| `evenements-simulation-trophee` | Événements · Simulation | Accueil, galerie |
+
+**À sécuriser avant une mise en ligne publique** (le site est aujourd'hui non indexé) :
+- accord écrit des personnes photographiées (portraits, mariage, plaque d'hommage, qui porte un prénom) pour la publication ;
+- accord des entreprises et organisations dont le nom ou le logo apparaît (signalétique de l'atelier, panneau anniversaire, trophée de concours) pour leur usage en référence commerciale.
+
+Les fichiers d'origine ne sont pas dans le dépôt ; seuls les dérivés WebP (600 et 1200 px) sont publiés.
 
 ## Placeholders à remplacer
 
@@ -99,7 +110,7 @@ Tous les placeholders sont surlignés en jaune sur le site (classe `ph`). Ils so
 | `[ZONES DE LIVRAISON À CONFIRMER]` | `services.html` (FAQ livraison) |
 | `[CONSIGNE À CONFIRMER]` | `services.html` (entretien) ; tous les conseils d'entretien sont à valider |
 | `[TÉMOIGNAGE CLIENT]`, `[NOM DU CLIENT]`, `[ACTIVITÉ]` | `index.html` (3 cartes « Témoignage à recueillir ») |
-| `[VISUEL À FOURNIR]` | `index.html` (4 aperçus sur 6), `services.html` (3 visuels sur 4), `realisations.html` (10 visuels sur 12) ; l'avant/après de l'accueil reste une simulation |
+| Avant / après | `index.html` : comparateur « verre nu / verre imprimé » encore en simulation (motif abstrait). Fournir deux photos cadrées à l'identique du même panneau, avant et après impression |
 | `[PLAN D'ACCÈS À FOURNIR]` | `contact.html` |
 | `[FORME JURIDIQUE]`, `[ADRESSE DU SIÈGE]`, `[NUMÉRO RCCM]`, `[NCC]`, `[NOM DU RESPONSABLE]` | `contact.html` (mentions légales) |
 
