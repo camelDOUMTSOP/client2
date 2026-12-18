@@ -70,6 +70,22 @@ Le site reste en plus non indexé : `_headers` (X-Robots-Tag) et `robots.txt`.
 
 Note : `README.md` et `assets/realisations/README.md` sont aussi publiés tels quels. Sans conséquence derrière Cloudflare Access ; sinon, les retirer du dossier déployé.
 
+## Illustrations à remplacer (`assets/illustrations/`)
+
+Remplacer le fichier par une image du même nom (JPEG, format paysage 4:3, environ 1200 × 900 px) : aucune modification du code n'est nécessaire.
+
+| Fichier | Emplacement | Contenu actuel |
+|---|---|---|
+| `service-impression-ceramique.jpg` | Accueil › Services | Photo client (panneau anniversaire) |
+| `service-photo-sur-verre.jpg` | Accueil › Services | Photo client (mariage) |
+| `service-decoration-sur-mesure.jpg` | Accueil › Services | Illustration provisoire |
+| `service-solutions-verrieres.jpg` | Accueil › Services | Photo client (signalétique) |
+| `technique-ceramique-numerique.jpg` | Accueil › Comment choisir sa technique | Illustration provisoire |
+| `technique-serigraphie.jpg` | idem | Illustration provisoire |
+| `technique-fritte.jpg` | idem | Illustration provisoire |
+| `avant-verre-nu.jpg` | Accueil › Verre nu, verre imprimé | Illustration provisoire |
+| `apres-verre-imprime.jpg` | idem | Illustration provisoire (idéalement le même panneau que l'image « avant ») |
+
 ## Photos reçues du client
 
 Toutes les photos reçues sont publiées, sans retouche (recadrage seulement pour une série, rotation pour la vue de dessus). Ce sont des réalisations du client, étiquetées « Réel » (« Réalisation » sur l'accueil) ; les deux rendus 3D sont étiquetés « Simulation ».
@@ -117,8 +133,7 @@ Tous les placeholders sont surlignés en jaune sur le site (classe `ph`). Ils so
 | `[OFFRE À CONFIRMER]` | `services.html` (création graphique, décoration sur mesure) |
 | `[ZONES DE LIVRAISON À CONFIRMER]` | `services.html` (FAQ livraison) |
 | `[CONSIGNE À CONFIRMER]` | `services.html` (entretien) ; tous les conseils d'entretien sont à valider |
-| `[TÉMOIGNAGE CLIENT]`, `[NOM DU CLIENT]`, `[ACTIVITÉ]` | `index.html` (3 cartes « Témoignage à recueillir ») |
-| Avant / après | `index.html` : comparateur « verre nu / verre imprimé » encore en simulation (motif abstrait). Fournir deux photos cadrées à l'identique du même panneau, avant et après impression |
+| Témoignages | `index.html` : 3 témoignages d'exemple (simulés pour la maquette), à remplacer par de vrais retours clients |
 | `[PLAN D'ACCÈS À FOURNIR]` | `contact.html` |
 | `[FORME JURIDIQUE]`, `[ADRESSE DU SIÈGE]`, `[NUMÉRO RCCM]`, `[NCC]`, `[NOM DU RESPONSABLE]` | `contact.html` (mentions légales) |
 

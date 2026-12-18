@@ -46,17 +46,29 @@
     });
   }
 
-  /* ---------- Avant / après ---------- */
-  document.querySelectorAll(".avant-apres").forEach(function (bloc) {
-    var curseur = bloc.querySelector(".avant-apres__curseur");
-    if (!curseur) return;
-    var maj = function () {
-      bloc.style.setProperty("--position", curseur.value + "%");
-      curseur.setAttribute("aria-valuetext", curseur.value + " % de verre nu visible");
-    };
-    curseur.addEventListener("input", maj);
-    maj();
-  });
+  /* ---------- Apparition des blocs au défilement ---------- */
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !mouvementReduit) {
+    var cibles = document.querySelectorAll(
+      ".entete-section, .porte, .grille > *, .etapes > li, .galerie > li, .avant-apres-duo > figure, .duo__titre, .prestation, .conseils > li, .faq, .contact-grille > *, .appel"
+    );
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (!entree.isIntersecting) return;
+        var el = entree.target;
+        el.classList.add("est-visible");
+        observateur.unobserve(el);
+        // Une fois apparu, l'élément retrouve ses transitions normales (survol)
+        setTimeout(function () { el.classList.remove("reveal", "est-visible"); el.style.removeProperty("--delai"); }, 1400);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    cibles.forEach(function (el) {
+      var freres = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--delai", Math.min(freres, 5) * 0.08 + "s");
+      el.classList.add("reveal");
+      observateur.observe(el);
+    });
+  }
 
   /* ---------- Galerie filtrable ---------- */
   var filtres = document.querySelectorAll(".filtre");

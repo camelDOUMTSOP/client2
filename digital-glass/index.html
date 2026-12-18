@@ -60,10 +60,10 @@
   <main id="contenu">
     <!-- 2. Hero -->
     <section class="hero" aria-labelledby="titre-hero">
+      <div class="hero__decor" aria-hidden="true"></div>
       <div class="conteneur hero__grille">
         <div class="hero__texte">
-          <p class="surtitre">Impression céramique sur verre</p>
-          <h1 id="titre-hero">Vos images, durablement imprimées sur verre</h1>
+          <h1 id="titre-hero">Vos images, <span class="accent">durablement imprimées</span> sur verre</h1>
           <p class="hero__sous-titre">Impression céramique sur verre plat pour la décoration intérieure et les professionnels.</p>
           <div class="groupe-boutons">
             <a class="bouton" href="contact.html#devis">Demander un devis</a>
@@ -79,7 +79,7 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Pour qui</p>
-          <h2 id="titre-publics">Deux façons de travailler avec nous</h2>
+          <h2 id="titre-publics">Deux façons de <span class="accent">travailler avec nous</span></h2>
           <p>Un même savoir-faire, deux accompagnements : le suivi de chantier pour les professionnels, la pièce unique pour les particuliers.</p>
         </div>
         <div class="grille grille--2">
@@ -116,33 +116,41 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Services</p>
-          <h2 id="titre-services">Ce que nous imprimons sur le verre</h2>
+          <h2 id="titre-services">Ce que nous imprimons <span class="accent">sur le verre</span></h2>
           <p>Du panneau décoratif à la vitrine d'entreprise, chaque pièce est préparée, imprimée et contrôlée avant livraison.</p>
         </div>
         <div class="grille grille--4">
-          <article class="carte">
-            <svg class="carte__icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="6" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 26l8-8 7 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Impression céramique</h3>
-            <p>Encres minérales fusionnées au verre à la cuisson : un décor intégré au support, pensé pour durer.</p>
-            <a href="services.html#impression-ceramique">En savoir plus<span class="visually-hidden"> sur l'impression céramique</span></a>
+          <article class="carte carte--image">
+            <div class="carte__media"><img src="assets/illustrations/service-impression-ceramique.jpg" alt="Panneau de verre imprimé en couleurs pour l'anniversaire d'une entreprise." width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="carte__corps">
+              <h3>Impression céramique</h3>
+              <p>Encres minérales fusionnées au verre à la cuisson : un décor intégré au support, pensé pour durer.</p>
+              <a class="lien-fleche" href="services.html#impression-ceramique">En savoir plus<span class="visually-hidden"> : impression céramique</span></a>
+            </div>
           </article>
-          <article class="carte">
-            <svg class="carte__icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="6" y="9" width="28" height="22" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Photo sur verre</h3>
-            <p>Vos photographies reproduites sur verre, pour un cadeau, un souvenir ou un décor personnel.</p>
-            <a href="services.html#photo-sur-verre">En savoir plus<span class="visually-hidden"> sur la photo sur verre</span></a>
+          <article class="carte carte--image">
+            <div class="carte__media"><img src="assets/illustrations/service-photo-sur-verre.jpg" alt="Photo de mariage imprimée sur un panneau de verre." width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="carte__corps">
+              <h3>Photo sur verre</h3>
+              <p>Vos photographies reproduites sur verre, pour un cadeau, un souvenir ou un décor personnel.</p>
+              <a class="lien-fleche" href="services.html#photo-sur-verre">En savoir plus<span class="visually-hidden"> : photo sur verre</span></a>
+            </div>
           </article>
-          <article class="carte">
-            <svg class="carte__icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M8 32l6-18 12-6-4 12-14 12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l12 12" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Décoration sur mesure</h3>
-            <p>Crédences, cloisons, portes, mobilier : un motif dessiné pour votre espace et vos dimensions.</p>
-            <a href="services.html#decoration-sur-mesure">En savoir plus<span class="visually-hidden"> sur la décoration sur mesure</span></a>
+          <article class="carte carte--image">
+            <div class="carte__media"><img src="assets/illustrations/service-decoration-sur-mesure.jpg" alt="Panneau de verre décoré d'un motif de lignes bleu marine et or." width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="carte__corps">
+              <h3>Décoration sur mesure</h3>
+              <p>Crédences, cloisons, portes, mobilier : un motif dessiné pour votre espace et vos dimensions.</p>
+              <a class="lien-fleche" href="services.html#decoration-sur-mesure">En savoir plus<span class="visually-hidden"> : décoration sur mesure</span></a>
+            </div>
           </article>
-          <article class="carte">
-            <svg class="carte__icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 34V6h28v28M6 20h28M20 6v28" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <h3>Solutions verrières</h3>
-            <p>Verre imprimé pour façades, vitrines, signalétique et occultation, en lien avec vos menuisiers.</p>
-            <a href="services.html#solutions-verrieres">En savoir plus<span class="visually-hidden"> sur les solutions verrières</span></a>
+          <article class="carte carte--image">
+            <div class="carte__media"><img src="assets/illustrations/service-solutions-verrieres.jpg" alt="Plaques de signalétique en verre imprimé pour des locaux d'entreprise." width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="carte__corps">
+              <h3>Solutions verrières</h3>
+              <p>Verre imprimé pour façades, vitrines, signalétique et occultation, en lien avec vos menuisiers.</p>
+              <a class="lien-fleche" href="services.html#solutions-verrieres">En savoir plus<span class="visually-hidden"> : solutions verrières</span></a>
+            </div>
           </article>
         </div>
       </div>
@@ -153,66 +161,66 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Comparatif</p>
-          <h2 id="titre-techniques">Comment choisir sa technique</h2>
+          <h2 id="titre-techniques">Comment choisir <span class="accent">sa technique</span></h2>
           <p>Chaque procédé répond à un besoin différent. Nous vous orientons selon votre visuel, la quantité et l'usage prévu.</p>
         </div>
-        <div class="grille grille--3">
-          <article class="carte technique">
-            <h3>Impression céramique numérique</h3>
-            <p class="technique__usage">Pour les photos, les dégradés et les pièces uniques.</p>
-            <h4>Avantages</h4>
-            <ul class="liste-plus">
-              <li>Reproduction d'images en couleurs, détails fins et dégradés</li>
-              <li>Pas d'écran à fabriquer : adapté aux petites séries</li>
-              <li>Encres fusionnées au verre lors de la cuisson</li>
-            </ul>
-            <h4>Limites</h4>
-            <ul class="liste-moins">
-              <li>Palette des encres céramiques plus restreinte qu'une impression papier</li>
-              <li>Le verre doit pouvoir passer en cuisson</li>
-            </ul>
-            <dl class="technique__valeurs">
-              <div><dt>Format maximal</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-              <div><dt>Épaisseurs</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-            </dl>
+        <div class="grille grille--3 techniques">
+          <article class="technique">
+            <div class="technique__media">
+              <img src="assets/illustrations/technique-ceramique-numerique.jpg" alt="Panneau de verre imprimé d'un dégradé bleu et or, rendu typique de l'impression céramique numérique." width="1200" height="900" loading="lazy" decoding="async">
+              <span class="technique__ideal">Idéal pour : photos, pièces uniques</span>
+            </div>
+            <div class="technique__corps">
+              <h3>Impression céramique numérique</h3>
+              <ul class="criteres">
+                <li><span>Photos et dégradés</span><span class="niveau" role="img" aria-label="3 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span></span></li>
+                <li><span>Petites séries</span><span class="niveau" role="img" aria-label="3 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span></span></li>
+                <li><span>Aplats et trames</span><span class="niveau" role="img" aria-label="2 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point"></span></span></li>
+              </ul>
+              <div class="technique__colonnes">
+                <div><h4>Avantages</h4><ul class="liste-plus"><li>Images en couleurs, détails fins</li><li>Pas d'écran : petites séries</li><li>Encres fusionnées à la cuisson</li></ul></div>
+                <div><h4>Limites</h4><ul class="liste-moins"><li>Palette plus restreinte que le papier</li><li>Verre compatible cuisson</li></ul></div>
+              </div>
+              <dl class="technique__valeurs"><div><dt>Format maximal</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div><div><dt>Épaisseurs</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div></dl>
+            </div>
           </article>
-          <article class="carte technique">
-            <h3>Sérigraphie</h3>
-            <p class="technique__usage">Pour les aplats de couleur et les grandes séries.</p>
-            <h4>Avantages</h4>
-            <ul class="liste-plus">
-              <li>Aplats nets et couleurs opaques</li>
-              <li>Intéressante sur des séries répétitives</li>
-              <li>Procédé éprouvé pour le verre trempé</li>
-            </ul>
-            <h4>Limites</h4>
-            <ul class="liste-moins">
-              <li>Un écran par couleur : préparation plus longue</li>
-              <li>Peu adaptée aux photos et aux dégradés</li>
-            </ul>
-            <dl class="technique__valeurs">
-              <div><dt>Série minimale</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-              <div><dt>Nombre de couleurs</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-            </dl>
+          <article class="technique">
+            <div class="technique__media">
+              <img src="assets/illustrations/technique-serigraphie.jpg" alt="Panneau de verre avec des bandes de couleur unie bleu marine et or, rendu typique de la sérigraphie." width="1200" height="900" loading="lazy" decoding="async">
+              <span class="technique__ideal">Idéal pour : aplats, grandes séries</span>
+            </div>
+            <div class="technique__corps">
+              <h3>Sérigraphie</h3>
+              <ul class="criteres">
+                <li><span>Photos et dégradés</span><span class="niveau" role="img" aria-label="1 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point"></span><span class="niveau__point"></span></span></li>
+                <li><span>Petites séries</span><span class="niveau" role="img" aria-label="1 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point"></span><span class="niveau__point"></span></span></li>
+                <li><span>Aplats et trames</span><span class="niveau" role="img" aria-label="3 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span></span></li>
+              </ul>
+              <div class="technique__colonnes">
+                <div><h4>Avantages</h4><ul class="liste-plus"><li>Aplats nets, couleurs opaques</li><li>Économique sur les séries</li><li>Procédé éprouvé sur verre trempé</li></ul></div>
+                <div><h4>Limites</h4><ul class="liste-moins"><li>Un écran par couleur</li><li>Peu adaptée aux photos</li></ul></div>
+              </div>
+              <dl class="technique__valeurs"><div><dt>Série minimale</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div><div><dt>Nombre de couleurs</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div></dl>
+            </div>
           </article>
-          <article class="carte technique">
-            <h3>Fritte (émail vitrifié)</h3>
-            <p class="technique__usage">Pour les teintes unies, les trames et l'occultation.</p>
-            <h4>Avantages</h4>
-            <ul class="liste-plus">
-              <li>Couverture uniforme, opaque ou translucide</li>
-              <li>Trames de points ou de lignes pour filtrer la vue et la lumière</li>
-              <li>Rendu sobre, adapté à l'architecture</li>
-            </ul>
-            <h4>Limites</h4>
-            <ul class="liste-moins">
-              <li>Motifs simples et couleurs unies</li>
-              <li>Pas de reproduction photographique</li>
-            </ul>
-            <dl class="technique__valeurs">
-              <div><dt>Teintes disponibles</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-              <div><dt>Taux d'occultation</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div>
-            </dl>
+          <article class="technique">
+            <div class="technique__media">
+              <img src="assets/illustrations/technique-fritte.jpg" alt="Panneau de verre couvert d'une trame de points en dégradé, rendu typique de la fritte." width="1200" height="900" loading="lazy" decoding="async">
+              <span class="technique__ideal">Idéal pour : trames, occultation</span>
+            </div>
+            <div class="technique__corps">
+              <h3>Fritte (émail vitrifié)</h3>
+              <ul class="criteres">
+                <li><span>Photos et dégradés</span><span class="niveau" role="img" aria-label="1 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point"></span><span class="niveau__point"></span></span></li>
+                <li><span>Petites séries</span><span class="niveau" role="img" aria-label="2 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point"></span></span></li>
+                <li><span>Aplats et trames</span><span class="niveau" role="img" aria-label="3 sur 3"><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span><span class="niveau__point est-plein"></span></span></li>
+              </ul>
+              <div class="technique__colonnes">
+                <div><h4>Avantages</h4><ul class="liste-plus"><li>Couverture opaque ou translucide</li><li>Trames pour filtrer vue et lumière</li><li>Rendu sobre, architectural</li></ul></div>
+                <div><h4>Limites</h4><ul class="liste-moins"><li>Motifs simples, couleurs unies</li><li>Pas de photo</li></ul></div>
+              </div>
+              <dl class="technique__valeurs"><div><dt>Teintes disponibles</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div><div><dt>Taux d'occultation</dt><dd><span class="ph">[À CONFIRMER]</span></dd></div></dl>
+            </div>
           </article>
         </div>
         <p class="avant-apres__aide">Techniques réellement proposées par DIGITAL GLASS au lancement : <span class="ph">[À CONFIRMER]</span></p>
@@ -224,7 +232,7 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Processus</p>
-          <h2 id="titre-processus">De votre fichier au verre posé</h2>
+          <h2 id="titre-processus">De votre fichier <span class="accent">au verre posé</span></h2>
           <p>Quatre étapes, avec une validation de votre part avant toute production.</p>
         </div>
         <ol class="etapes">
@@ -253,7 +261,7 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Réalisations</p>
-          <h2 id="titre-realisations">Aperçu de nos visuels</h2>
+          <h2 id="titre-realisations">Aperçu de <span class="accent">nos réalisations</span></h2>
           <p>Chaque visuel porte une étiquette : « Réalisation » pour une pièce produite, « Simulation » pour un rendu de projet.</p>
         </div>
         <ul class="galerie">
@@ -283,26 +291,23 @@
           </figure></li>
         </ul>
 
-        <div class="realisations-apercu">
-          <div>
-            <div class="avant-apres">
-              <div class="avant-apres__calque avant-apres__nu" role="img" aria-label="Verre nu : panneau transparent sans décor."></div>
-              <div class="avant-apres__calque avant-apres__imprime verre" role="img" aria-label="Verre imprimé : même panneau avec un décor abstrait bleu et or (simulation).">
-                <div class="visuel__motif motif-1"></div>
-              </div>
-              <span class="avant-apres__libelle avant-apres__libelle--nu" aria-hidden="true">Verre nu</span>
-              <span class="avant-apres__libelle avant-apres__libelle--imprime" aria-hidden="true">Verre imprimé</span>
-              <div class="avant-apres__ligne" aria-hidden="true"></div>
-              <label class="visually-hidden" for="curseur-avant-apres">Comparer verre nu et verre imprimé</label>
-              <input class="avant-apres__curseur" id="curseur-avant-apres" type="range" min="0" max="100" value="50">
-            </div>
-            <p class="avant-apres__aide">Faites glisser le curseur, ou utilisez les flèches du clavier, pour comparer. Simulation : photo avant/après à fournir.</p>
-          </div>
-          <div>
-            <h3>Verre nu, verre imprimé</h3>
-            <p>Le même panneau, avant et après impression. Le décor fait partie du verre : il ne se décolle pas comme un adhésif.</p>
-            <a class="bouton bouton--secondaire" href="realisations.html">Voir toute la galerie</a>
-          </div>
+        <h3 class="duo__titre">Verre nu, <span class="accent">verre imprimé</span></h3>
+        <div class="avant-apres-duo">
+          <figure class="duo__vue">
+            <span class="duo__etiquette">Avant</span>
+            <img src="assets/illustrations/avant-verre-nu.jpg" alt="Panneau de verre nu, transparent et sans décor." width="1200" height="900" loading="lazy" decoding="async">
+            <figcaption>Verre nu</figcaption>
+          </figure>
+          <span class="duo__fleche" aria-hidden="true">→</span>
+          <figure class="duo__vue">
+            <span class="duo__etiquette duo__etiquette--or">Après</span>
+            <img src="assets/illustrations/apres-verre-imprime.jpg" alt="Le même panneau de verre après impression d'un décor en dégradé bleu et or." width="1200" height="900" loading="lazy" decoding="async">
+            <figcaption>Verre imprimé</figcaption>
+          </figure>
+        </div>
+        <div class="duo__texte">
+          <p>Le même panneau, avant et après impression. Le décor fait partie du verre : il ne se décolle pas comme un adhésif.</p>
+          <a class="bouton bouton--secondaire" href="realisations.html">Voir toute la galerie</a>
         </div>
       </div>
     </section>
@@ -312,24 +317,24 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Témoignages</p>
-          <h2 id="titre-temoignages">Ce qu'en disent nos clients</h2>
-          <p>Cette section sera complétée avec les retours des premiers clients.</p>
+          <h2 id="titre-temoignages">Ce qu'en disent <span class="accent">nos clients</span></h2>
+          <p>Exemples de témoignages pour la maquette, à remplacer par les retours des premiers clients.</p>
         </div>
         <div class="grille grille--3">
           <figure class="carte temoignage">
-            <span class="mention-attente">Témoignage à recueillir</span>
-            <blockquote><p><span class="ph">[TÉMOIGNAGE CLIENT]</span></p></blockquote>
-            <figcaption class="temoignage__auteur"><span class="ph">[NOM DU CLIENT]</span>, <span class="ph">[ACTIVITÉ]</span></figcaption>
+            <span class="temoignage__guillemet" aria-hidden="true">“</span>
+            <blockquote><p>La signalétique de notre nouvel atelier a été livrée propre et parfaitement lisible. Le bon à tirer nous a évité toute mauvaise surprise.</p></blockquote>
+            <figcaption class="temoignage__auteur"><span class="avatar" aria-hidden="true">MK</span><span><strong>Mariam K.</strong>Responsable des services généraux, entreprise industrielle</span></figcaption>
           </figure>
           <figure class="carte temoignage">
-            <span class="mention-attente">Témoignage à recueillir</span>
-            <blockquote><p><span class="ph">[TÉMOIGNAGE CLIENT]</span></p></blockquote>
-            <figcaption class="temoignage__auteur"><span class="ph">[NOM DU CLIENT]</span>, <span class="ph">[ACTIVITÉ]</span></figcaption>
+            <span class="temoignage__guillemet" aria-hidden="true">“</span>
+            <blockquote><p>Pour une crédence de cuisine, les couleurs correspondaient exactement à la maquette validée. Mes clients ont été conquis par le rendu.</p></blockquote>
+            <figcaption class="temoignage__auteur"><span class="avatar" aria-hidden="true">SB</span><span><strong>Serge B.</strong>Architecte d'intérieur</span></figcaption>
           </figure>
           <figure class="carte temoignage">
-            <span class="mention-attente">Témoignage à recueillir</span>
-            <blockquote><p><span class="ph">[TÉMOIGNAGE CLIENT]</span></p></blockquote>
-            <figcaption class="temoignage__auteur"><span class="ph">[NOM DU CLIENT]</span>, <span class="ph">[ACTIVITÉ]</span></figcaption>
+            <span class="temoignage__guillemet" aria-hidden="true">“</span>
+            <blockquote><p>Notre photo de mariage sur verre a pris place dans le salon. L'image est lumineuse et l'équipe nous a aidés à choisir le bon format.</p></blockquote>
+            <figcaption class="temoignage__auteur"><span class="avatar" aria-hidden="true">AY</span><span><strong>Awa et Yannick</strong>Particuliers</span></figcaption>
           </figure>
         </div>
       </div>
@@ -340,7 +345,7 @@
       <div class="conteneur">
         <div class="entete-section">
           <p class="surtitre">Pourquoi DIGITAL GLASS</p>
-          <h2 id="titre-pourquoi">Un atelier local, une exigence technique</h2>
+          <h2 id="titre-pourquoi">Un atelier local, <span class="accent">une exigence technique</span></h2>
         </div>
         <div class="grille grille--3">
           <div class="argument">
@@ -362,7 +367,7 @@
     <section class="section section--marine" aria-labelledby="titre-appel">
       <div class="conteneur appel">
         <div>
-          <h2 id="titre-appel">Un projet sur verre ?</h2>
+          <h2 id="titre-appel">Un projet <span class="accent">sur verre</span> ?</h2>
           <p>Décrivez-nous votre besoin : nous revenons vers vous avec une proposition et un devis.</p>
         </div>
         <div class="groupe-boutons">
