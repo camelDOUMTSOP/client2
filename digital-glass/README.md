@@ -74,15 +74,17 @@ Note : `README.md` et `assets/realisations/README.md` sont aussi publiés tels q
 
 Remplacer le fichier par une image du même nom (JPEG, format paysage 4:3, environ 1200 × 900 px) : aucune modification du code n'est nécessaire.
 
+Les images d'exemple téléchargées sur internet ne servent qu'à la maquette : leurs droits ne sont pas acquis, il faut les remplacer par des photos du client ou des images sous licence avant toute mise en ligne publique.
+
 | Fichier | Emplacement | Contenu actuel |
 |---|---|---|
-| `service-impression-ceramique.jpg` | Accueil › Services | Photo client (panneau anniversaire) |
-| `service-photo-sur-verre.jpg` | Accueil › Services | Photo client (mariage) |
-| `service-decoration-sur-mesure.jpg` | Accueil › Services | Illustration provisoire |
-| `service-solutions-verrieres.jpg` | Accueil › Services | Photo client (signalétique) |
-| `technique-ceramique-numerique.jpg` | Accueil › Comment choisir sa technique | Illustration provisoire |
-| `technique-serigraphie.jpg` | idem | Illustration provisoire |
-| `technique-fritte.jpg` | idem | Illustration provisoire |
+| `service-impression-ceramique.jpg` | Accueil › Services | Image d'exemple téléchargée (façade en verre imprimé) |
+| `service-photo-sur-verre.jpg` | Accueil › Services | Image d'exemple téléchargée (tableau sur verre) |
+| `service-decoration-sur-mesure.jpg` | Accueil › Services | Image d'exemple téléchargée (crédence) |
+| `service-solutions-verrieres.jpg` | Accueil › Services | Image d'exemple téléchargée (mur de verre) |
+| `technique-ceramique-numerique.jpg` | Accueil › Comment choisir sa technique | Image d'exemple téléchargée (échantillons) |
+| `technique-serigraphie.jpg` | idem | Image d'exemple téléchargée (vitrine) |
+| `technique-fritte.jpg` | idem | Image d'exemple téléchargée (trame de points) |
 | `avant-verre-nu.jpg` | Accueil › Verre nu, verre imprimé | Illustration provisoire |
 | `apres-verre-imprime.jpg` | idem | Illustration provisoire (idéalement le même panneau que l'image « avant ») |
 
